@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6e42"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/></filter>
+  </defs>
+  <rect width="1200" height="660" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#1b1f3a">One YugabyteDB universe · 7 nodes · 3 regions · RF 3</text>
+  <text x="600" y="68" text-anchor="middle" font-size="16" fill="#4a5070">Datacenters for YSQL: each database commits in one region and is copied asynchronously to another, inside the same universe</text>
+
+  <!-- east -->
+  <g filter="url(#sh)"><rect x="30" y="95" width="470" height="330" rx="14" fill="#eef4ff" stroke="#3b6fd8" stroke-width="2"/></g>
+  <text x="50" y="128" font-size="20" font-weight="700" fill="#1f4fae">Region east</text>
+  <text x="480" y="128" text-anchor="end" font-size="15" fill="#1f4fae">datacenter <tspan font-weight="700">dc_east</tspan> · RF 3</text>
+  <!-- west -->
+  <g filter="url(#sh)"><rect x="700" y="95" width="470" height="330" rx="14" fill="#ecfaf4" stroke="#1f9d6b" stroke-width="2"/></g>
+  <text x="720" y="128" font-size="20" font-weight="700" fill="#137a52">Region west</text>
+  <text x="1150" y="128" text-anchor="end" font-size="15" fill="#137a52">datacenter <tspan font-weight="700">dc_west</tspan> · RF 3</text>
+
+  <!-- node cards: east -->
+  <g font-size="15">
+    <g><rect x="50" y="145" width="135" height="92" rx="10" fill="#fff" stroke="#9bb5ea"/>
+      <text x="117" y="172" text-anchor="middle" font-weight="700" fill="#1b1f3a">F1</text>
+      <text x="117" y="194" text-anchor="middle" fill="#4a5070" font-size="13">tserver</text></g>
+    <g><rect x="198" y="145" width="135" height="92" rx="10" fill="#fff" stroke="#9bb5ea"/>
+      <text x="265" y="172" text-anchor="middle" font-weight="700" fill="#1b1f3a">F2</text>
+      <text x="265" y="194" text-anchor="middle" fill="#4a5070" font-size="13">tserver</text>
+      <rect x="225" y="204" width="80" height="22" rx="11" fill="#ff6e42"/><text x="265" y="220" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">MASTER</text></g>
+    <g><rect x="346" y="145" width="135" height="92" rx="10" fill="#fff" stroke="#9bb5ea"/>
+      <text x="413" y="172" text-anchor="middle" font-weight="700" fill="#1b1f3a">F3</text>
+      <text x="413" y="194" text-anchor="middle" fill="#4a5070" font-size="13">tserver</text></g>
+  </g>
+  <!-- node cards: west -->
+  <g font-size="15">
+    <g><rect x="720" y="145" width="135" height="92" rx="10" fill="#fff" stroke="#8fd3b6"/>
+      <text x="787" y="172" text-anchor="middle" font-weight="700" fill="#1b1f3a">F4</text>
+      <text x="787" y="194" text-anchor="middle" fill="#4a5070" font-size="13">tserver</text></g>
+    <g><rect x="868" y="145" width="135" height="92" rx="10" fill="#fff" stroke="#8fd3b6"/>
+      <text x="935" y="172" text-anchor="middle" font-weight="700" fill="#1b1f3a">F5</text>
+      <text x="935" y="194" text-anchor="middle" fill="#4a5070" font-size="13">tserver</text>
+      <rect x="895" y="204" width="80" height="22" rx="11" fill="#ff6e42"/><text x="935" y="220" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">MASTER</text></g>
+    <g><rect x="1016" y="145" width="135" height="92" rx="10" fill="#fff" stroke="#8fd3b6"/>
+      <text x="1083" y="172" text-anchor="middle" font-weight="700" fill="#1b1f3a">F6</text>
+      <text x="1083" y="194" text-anchor="middle" fill="#4a5070" font-size="13">tserver</text></g>
+  </g>
+
+  <!-- database pills -->
+  <rect x="50" y="258" width="431" height="74" rx="12" fill="#3b6fd8"/>
+  <text x="265" y="288" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">bank · PRIMARY</text>
+  <text x="265" y="314" text-anchor="middle" font-size="14" fill="#e3ecff">read / write · every tablet, leader and txn status tablet in east</text>
+  <rect x="720" y="258" width="431" height="74" rx="12" fill="#1f9d6b"/>
+  <text x="935" y="288" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">bank_dc_west · SECONDARY</text>
+  <text x="935" y="314" text-anchor="middle" font-size="14" fill="#dff7ec">read-only, readable now (a second or two behind)</text>
+
+  <text x="265" y="368" text-anchor="middle" font-size="15" fill="#1f4fae">A commit needs 2 of 3 <tspan font-weight="700">east</tspan> replicas:</text>
+  <text x="265" y="392" text-anchor="middle" font-size="15" fill="#1f4fae">in-region round trips only</text>
+  <text x="935" y="368" text-anchor="middle" font-size="15" fill="#137a52">Promote in one statement if east is lost;</text>
+  <text x="935" y="392" text-anchor="middle" font-size="15" fill="#137a52">planned switchover with no data loss</text>
+
+  <!-- xCluster arrow -->
+  <line x1="486" y1="295" x2="712" y2="295" stroke="#ff6e42" stroke-width="5" stroke-dasharray="12 7" marker-end="url(#arr)"/>
+  <text x="600" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#c4461f">xCluster, automatic mode</text>
+  <text x="600" y="270" text-anchor="middle" font-size="13" fill="#c4461f">asynchronous · data + DDL</text>
+  <text x="600" y="325" text-anchor="middle" font-size="13" fill="#c4461f">same universe,</text>
+  <text x="600" y="343" text-anchor="middle" font-size="13" fill="#c4461f">no second cluster</text>
+
+  <!-- central -->
+  <g filter="url(#sh)"><rect x="420" y="455" width="360" height="135" rx="14" fill="#f4f4f7" stroke="#8a8fa8" stroke-width="2"/></g>
+  <text x="440" y="487" font-size="20" font-weight="700" fill="#3c4160">Region central</text>
+  <rect x="440" y="500" width="135" height="75" rx="10" fill="#fff" stroke="#b9bccb"/>
+  <text x="507" y="525" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1f3a">F7</text>
+  <rect x="467" y="540" width="80" height="22" rx="11" fill="#ff6e42"/><text x="507" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">MASTER</text>
+  <text x="590" y="522" font-size="14" fill="#3c4160" font-weight="700">tie-breaker master</text>
+  <text x="590" y="544" font-size="13" fill="#4a5070">lose all of east (or west)</text>
+  <text x="590" y="563" font-size="13" fill="#4a5070">and 2 of 3 masters remain</text>
+
+  <line x1="265" y1="425" x2="440" y2="520" stroke="#8a8fa8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="935" y1="425" x2="780" y2="520" stroke="#8a8fa8" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <text x="600" y="625" text-anchor="middle" font-size="14" fill="#4a5070">Managed by YugabyteDB Anywhere · masters pinned one per region · other databases in the universe are unaffected</text>
+</svg>

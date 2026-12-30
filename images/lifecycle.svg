@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5070"/></marker></defs>
+  <rect width="1200" height="300" fill="#fff"/>
+  <g font-size="14" text-anchor="middle">
+    <rect x="20" y="60" width="250" height="150" rx="14" fill="#eef4ff" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="145" y="92" font-size="17" font-weight="700" fill="#1f4fae">1 · Normal</text>
+    <text x="145" y="122">bank: primary in east</text><text x="145" y="144">bank_dc_west: copy in west</text>
+    <text x="145" y="180" font-family="monospace" font-size="11" fill="#1f4fae">CREATE DATABASE bank PRIMARY</text><text x="145" y="196" font-family="monospace" font-size="11" fill="#1f4fae">DATACENTER dc_east SECONDARY ...</text>
+
+    <rect x="325" y="60" width="250" height="150" rx="14" fill="#fff5f4" stroke="#d9483b" stroke-width="2"/>
+    <text x="450" y="92" font-size="17" font-weight="700" fill="#a2271c">2 · East is lost</text>
+    <text x="450" y="122">west copy becomes bank</text><text x="450" y="144">apps reconnect, same name</text>
+    <text x="450" y="180" font-family="monospace" font-size="11" fill="#a2271c">ALTER DATABASE bank_dc_west</text><text x="450" y="196" font-family="monospace" font-size="11" fill="#a2271c">PROMOTE AND RENAME   (37 s)</text>
+
+    <rect x="630" y="60" width="250" height="150" rx="14" fill="#fff9ec" stroke="#d99a1f" stroke-width="2"/>
+    <text x="755" y="92" font-size="17" font-weight="700" fill="#8a5d00">3 · East is back</text>
+    <text x="755" y="122">clean up, then re-protect:</text><text x="755" y="144">existing data is cloned to east</text>
+    <text x="755" y="180" font-family="monospace" font-size="11" fill="#8a5d00">ALTER DATABASE bank ADD SECONDARY</text><text x="755" y="196" font-family="monospace" font-size="11" fill="#8a5d00">DATACENTER dc_east   (52 s)</text>
+
+    <rect x="935" y="60" width="245" height="150" rx="14" fill="#ecfaf4" stroke="#1f9d6b" stroke-width="2"/>
+    <text x="1057" y="92" font-size="17" font-weight="700" fill="#137a52">4 · Planned move home</text>
+    <text x="1057" y="122">no data loss, names swap,</text><text x="1057" y="144">back to step 1</text>
+    <text x="1057" y="180" font-family="monospace" font-size="11" fill="#137a52">ALTER DATABASE bank</text><text x="1057" y="196" font-family="monospace" font-size="11" fill="#137a52">SWITCHOVER AND RENAME   (9 s)</text>
+  </g>
+  <line x1="272" y1="135" x2="320" y2="135" stroke="#4a5070" stroke-width="2.5" marker-end="url(#m)"/>
+  <line x1="577" y1="135" x2="625" y2="135" stroke="#4a5070" stroke-width="2.5" marker-end="url(#m)"/>
+  <line x1="882" y1="135" x2="930" y2="135" stroke="#4a5070" stroke-width="2.5" marker-end="url(#m)"/>
+  <path d="M1057,212 C1057,265 145,265 145,214" fill="none" stroke="#4a5070" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m)"/>
+  <text x="600" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1f3a">Failover and failback are each one SQL statement (times measured on the 7-node test universe)</text>
+  <text x="600" y="286" text-anchor="middle" font-size="13" fill="#4a5070">ADD SECONDARY on a database that already has data uses a database clone inside the universe, with no backup/restore and no second cluster</text>
+</svg>
