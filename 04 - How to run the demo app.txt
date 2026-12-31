@@ -1,0 +1,35 @@
+
+
+   Demo app: datacenters for YugabyteDB YSQL (unidirectional xCluster asynchronous replication inside one universe)
+   ================================================================
+
+   Runs on C2 (needs python3 + flask + psycopg2, and passwordless ssh as root to F1-F7
+   for steps 5 and 7, which stop / start the east region's YugabyteDB services).
+
+      cd "/mnt/hgfs/My.20/MyShare_1/49 Topics 2027/93 - Sample Apps/55 - Eventual consistency"
+      python3 60_index.py                # http://192.168.5.160:5055   (PORT=nnnn to change)
+
+   Settings: properties.ini   ([demo] section: database name, regions, hosts per region)
+   Guide:    https://github.com/farrell0/yugabytedb-ec
+
+   Steps (tab "Demonstration"; click a numbered dot to select / re-run a step)
+
+      0  Reset for the next iteration                         ~20 s   (also restarts east if a run stopped it)
+      1  Check availability of both tables                    ~2 s    (write to the copy is refused, cleanly)
+      2  Switch to the backup copy (SWITCHOVER AND RENAME)    ~13 s
+      3  Write to the new primary in dc_west; see it in east  ~2 s
+      4  Switch back home to dc_east                          ~13 s
+      5  Lose datacenter dc_east (stop F1-F3 services)        ~10 s
+      6  Promote the copy (PROMOTE AND RENAME)                ~32 s
+      7  dc_east returns; re-protect with a clone             ~67 s   (ADD SECONDARY DATACENTER)
+      8  Switch back home; everything where it started        ~13 s
+
+   Panes: one per datacenter.  Each follows whichever database is in that datacenter right now
+   (ecdemo or its copy ecdemo_dc_west / ecdemo_dc_east): Query t1, Insert row, or any SQL.
+
+   Uses its own database (ecdemo, table t1); the bank database from the guide is not touched,
+   but it is unavailable while east is down (steps 5-7) and catches up afterwards.
+
+   The old PITR demo files were moved to 48_slides/old_pitr and "20 - SQL/old_pitr".
+   Original app files backed up on C2: /root/claude_tools/ec/demo55-backup-20261230-130050
+
