@@ -30,6 +30,3 @@
    Uses its own database (ecdemo, table t1); the bank database from the guide is not touched,
    but it is unavailable while east is down (steps 5-7) and catches up afterwards.
 
-   The old PITR demo files were moved to 48_slides/old_pitr and "20 - SQL/old_pitr".
-   Original app files backed up on C2: /root/claude_tools/ec/demo55-backup-20261230-130050
-
