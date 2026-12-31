@@ -1,3 +1,8 @@
+<p align="center">
+  <a href="https://youtu.be/fyBSIvGi5Q4"><img src="https://img.youtube.com/vi/fyBSIvGi5Q4/hqdefault.jpg" alt="Demo video: datacenters for YugabyteDB YSQL (click to play on YouTube)" width="640"></a>
+  <br><b>▶ Watch the demo video on YouTube</b>
+</p>
+
 # Datacenters for YugabyteDB YSQL
 
 **Fast, region-local commits, plus a live, readable copy in another region, all

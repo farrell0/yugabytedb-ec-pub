@@ -1,0 +1,639 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 18px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo {
+    height: 48px;
+}
+
+hr {
+    margin-top: 12px;
+    margin-bottom: 16px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tab-button {
+    padding: 8px 12px;
+    border: 1px solid #aaa;
+    background: #f7f7f7;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.tab-button.active {
+    background: #e9e9e9;
+    border-color: #666;
+}
+
+.tab-content {
+    display: none;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px;
+    background: #fff;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-width: 980px;
+}
+
+.form-grid input[type="text"] {
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+.form-grid textarea {
+    height: 260px;
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    resize: vertical;
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+}
+
+.form-grid button {
+    width: 140px;
+    padding: 8px 12px;
+    border: 1px solid #666;
+    background: #f1f1f1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.slide-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 980px;
+}
+
+.slide-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.slide-controls button {
+    width: 92px;
+    padding: 8px 12px;
+    border: 1px solid #666;
+    background: #f1f1f1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.slide-label {
+    font-weight: 700;
+}
+
+.slide-frame {
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+}
+
+.slide-frame img {
+    max-width: 100%;
+    max-height: 520px;
+}
+
+.slide-hint {
+    font-size: 13px;
+    color: #444;
+}
+
+.mono {
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+}
+
+#results2 {
+    width: 100%;
+    height: 480px;
+}
+
+#results3 {
+    width: 100%;
+    height: 480px;
+}
+
+/* ============================
+   Tab-2: Step Arrow + Dots
+   ============================ */
+
+:root {
+    --tab2-arrow-color: #f05a28;
+    --tab2-arrow-thickness: 14px; /* thicker arrow */
+    --tab2-arrowhead-width: 28px; /* larger arrowhead */
+    --tab2-arrowhead-height: 24px; /* larger arrowhead */
+    --tab2-dot-size: 32px; /* bigger dots */
+}
+
+.stepper-wrap {
+    position: relative;
+    width: 100%;
+    margin-top: 6px;
+    margin-bottom: 8px;
+    height: 60px;
+}
+
+.stepper-line {
+    position: absolute;
+    left: 10%;
+    right: calc(10% + var(--tab2-arrowhead-width));
+    top: 28px;
+    height: 0;
+    border-bottom: var(--tab2-arrow-thickness) solid var(--tab2-arrow-color);
+}
+
+.stepper-arrowhead {
+    position: absolute;
+    right: calc(-1 * var(--tab2-arrowhead-width));
+    top: calc(-1 * var(--tab2-arrowhead-height) + 7px);
+    width: 0;
+    height: 0;
+    border-top: var(--tab2-arrowhead-height) solid transparent;
+    border-bottom: var(--tab2-arrowhead-height) solid transparent;
+    border-left: var(--tab2-arrowhead-width) solid var(--tab2-arrow-color);
+}
+
+.stepper-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 50px;
+}
+
+.step-dot {
+    position: absolute;
+    top: 12px;
+    transform: translateX(-50%);
+    font-size: var(--tab2-dot-size);
+    line-height: var(--tab2-dot-size);
+    user-select: none;
+}
+
+.step-dot .dot-circle {
+    color: black;
+}
+
+.step-dot .dot-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tab2-dot-size);
+    height: var(--tab2-dot-size);
+    background-color: blue;
+    color: white;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.step-label {
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+.status-box {
+    width: 100%;
+    margin-top: 10px;
+    font-family: monospace;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+/* ============================
+   Tab-2: Dual Status Text Areas
+   ============================ */
+
+.dual-status-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+}
+
+.status-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.status-column .status-box {
+    flex: 1;
+    min-height: 200px;
+    resize: vertical;
+}
+
+/* ============================
+   Tab-2: Disabled Execute Button
+   ============================ */
+
+.btn-primary:disabled,
+.btn-primary.btn-disabled {
+    background: #ccc;
+    border-color: #999;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* ============================
+   Tab-3: Clone Status Output
+   ============================ */
+
+.tab3-output {
+    width: 100%;
+    min-height: 400px;
+    resize: vertical;
+}
+
+/* ============================================================
+   Datacenters demo (tab 2 panes, step output, status tab)
+   ============================================================ */
+
+.step-dot {
+    cursor: pointer;
+}
+
+.step-dot .dot-number.future {
+    background-color: #888;
+}
+
+.step-dot .dot-number.done {
+    background-color: blue;
+}
+
+.step-dot .dot-number.current {
+    background-color: #f05a28;
+    box-shadow: 0 0 0 3px #ffd2c2;
+}
+
+.step-head {
+    margin: 4px 0 10px 0;
+}
+
+.step-label {
+    font-size: 17px;
+}
+
+.step-desc {
+    margin-top: 4px;
+    color: #333;
+    max-width: 1300px;
+    line-height: 1.35;
+}
+
+.button-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.btn-primary {
+    padding: 8px 22px;
+    border: 1px solid #c2410c;
+    background: #f05a28;
+    color: white;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-small,
+.btn-pane {
+    padding: 5px 10px;
+    border: 1px solid #666;
+    background: #f1f1f1;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-pane.light {
+    border-color: #aaa;
+    color: #555;
+}
+
+.run-state {
+    font-weight: 700;
+    color: #333;
+}
+
+.chk {
+    font-size: 13px;
+    color: #444;
+}
+
+.section-title {
+    font-weight: 700;
+    margin: 16px 0 6px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.hint {
+    font-weight: 400;
+    font-size: 12px;
+    color: #666;
+}
+
+/* panes */
+
+.pane-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.dc-pane {
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fcfcfc;
+    min-width: 0;
+}
+
+.pane-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.pane-dc {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pane-hosts {
+    font-size: 12px;
+    color: #666;
+}
+
+.badge {
+    margin-left: auto;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+}
+
+.badge.rw {
+    background: #15803d;
+}
+
+.badge.ro {
+    background: #2563eb;
+}
+
+.badge.down {
+    background: #b91c1c;
+}
+
+.badge.none {
+    background: #888;
+}
+
+.pane-db {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.pane-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: stretch;
+}
+
+.pane-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+
+.pane-row textarea {
+    flex: 1;
+    padding: 5px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 12px;
+    resize: vertical;
+}
+
+.pane-out {
+    height: 330px;
+    overflow: auto;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    padding: 6px;
+    resize: vertical;
+}
+
+.pane-entry {
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+.pane-time {
+    font-size: 11px;
+    color: #888;
+}
+
+/* step output */
+
+.step-output {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    padding: 8px;
+    max-height: 900px;
+    overflow: auto;
+}
+
+.step-block {
+    border-left: 5px solid #2563eb;
+    padding: 4px 0 6px 10px;
+    margin-bottom: 18px;
+}
+
+.step-block.failed {
+    border-left-color: #b91c1c;
+}
+
+.step-block-head {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.step-block-desc {
+    font-size: 13px;
+    color: #444;
+    margin: 2px 0 6px 0;
+}
+
+.tag-ok,
+.tag-bad {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 9px;
+    color: white;
+}
+
+.tag-ok {
+    background: #15803d;
+}
+
+.tag-bad {
+    background: #b91c1c;
+}
+
+.ms {
+    font-weight: 400;
+    font-size: 11px;
+    color: #888;
+}
+
+.it-block {
+    margin: 6px 0 8px 0;
+}
+
+.it-where {
+    font-size: 12px;
+    color: #555;
+}
+
+.it-note {
+    font-style: italic;
+    color: #444;
+    margin: 8px 0 2px 0;
+    font-size: 13px;
+}
+
+pre.it-sql,
+pre.it-out {
+    margin: 2px 0;
+    padding: 5px 8px;
+    font-size: 12px;
+    white-space: pre-wrap;
+    border-radius: 4px;
+}
+
+pre.it-sql {
+    background: #eef3ff;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+pre.it-sql.shell {
+    background: #f3f3f3;
+    color: #333;
+}
+
+pre.it-out {
+    background: #fafafa;
+    border: 1px solid #eee;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+pre.it-out.err {
+    color: #b91c1c;
+    white-space: pre-wrap;
+}
+
+pre.it-out.expected {
+    color: #92400e;
+    white-space: pre-wrap;
+}
+
+.it-explain {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+.it-explain.err {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.it-explain.expected {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.it-result {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 4px 0;
+}
+
+.it-result.good {
+    color: #15803d;
+}
+
+.it-result.bad {
+    color: #b91c1c;
+}
+
+/* Raw query (proof) tab: the panes have the whole tab, so give them more height */
+#tabRaw .pane-out {
+    height: 620px;
+}

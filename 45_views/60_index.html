@@ -1,0 +1,167 @@
+<!doctype html>
+
+<html lang="en">
+    <!-- ------------------------------------------------------------ -->
+    <!-- ------------------------------------------------------------ -->
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>yugabyteDB -- Datacenters</title>
+
+        <link rel="stylesheet" href="/static/10_styles.css" />
+
+        <style>
+            /* Tab 1: slides, 2-column layout, larger image */
+
+            #tab1 .slide-panel {
+                display: grid !important;
+                grid-template-columns: 220px 1fr !important;
+                gap: 24px !important;
+                max-width: none !important;
+                width: 100% !important;
+                align-items: start !important;
+            }
+
+            #tab1 .slide-controls {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 12px !important;
+            }
+
+            #tab1 .slide-frame {
+                min-height: 720px !important;
+                width: 100% !important;
+            }
+
+            #tab1 .slide-frame img,
+            #tab1 #slideImage {
+                max-height: none !important;
+                height: 700px !important;
+                width: 100% !important;
+                object-fit: contain !important;
+                display: block !important;
+            }
+        </style>
+    </head>
+
+    <!-- ------------------------------------------------------------ -->
+    <!-- ------------------------------------------------------------ -->
+
+    <body>
+        <link rel="shortcut icon" href="#" />
+
+        <div class="header">
+            <div class="header-left">
+                <div class="page-title">
+                    <span style="color: #f05a28">
+                        yugabyteDB -- Datacenters, unidirectional xCluster asynchronous replication inside one universe
+                    </span>
+                </div>
+            </div>
+            <div class="header-right">
+                <img
+                    class="logo"
+                    src="/static/yugabyte_logo.png"
+                    alt="yugabyteDB logo"
+                />
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="tabs">
+            <button class="tab-button" data-tab="tab1">Overview</button>
+            <button class="tab-button active" data-tab="tab2">Demonstration</button>
+            <button class="tab-button" data-tab="tabRaw">Raw query (proof)</button>
+            <button class="tab-button" data-tab="tab3">Datacenter status</button>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+
+        <!-- TAB 1 -->
+        <div class="tab-content" id="tab1">
+            <div class="tab-title">Overview</div>
+
+            <div class="slide-panel">
+                <div class="slide-controls">
+                    <button id="btnSlideUp">Prev</button>
+                    <button id="btnSlideDown">Next</button>
+                    <div class="slide-label" id="slideLabel">Page 0 of 0.</div>
+                </div>
+
+                <div class="slide-frame">
+                    <img id="slideImage" alt="Slide" />
+                </div>
+            </div>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+
+        <!-- TAB 2 -->
+        <div class="tab-content active" id="tab2">
+            <div class="stepper-wrap">
+                <div class="stepper-line">
+                    <div class="stepper-arrowhead"></div>
+                </div>
+                <div class="stepper-dots" id="stepDots">
+                    <!-- dots injected by JS -->
+                </div>
+            </div>
+
+            <div class="step-head">
+                <div class="step-label" id="stepLabel">Next: Step 0</div>
+                <div class="step-desc" id="stepDesc"></div>
+            </div>
+
+            <div class="button-row">
+                <button class="btn-primary" id="stepNext">Execute</button>
+                <span class="run-state" id="runState"></span>
+                <label class="chk">
+                    <input type="checkbox" id="autoRefresh" checked />
+                    Re-query both panes on the "Raw query (proof)" tab after each step
+                </label>
+            </div>
+
+            <div class="section-title" style="margin-top: 4px">
+                Step output <span class="hint">(newest first; every SQL statement and command the step ran, with its output)</span>
+                <button class="btn-small" id="clearOutput">Clear</button>
+            </div>
+            <div class="step-output" id="stepOutput"></div>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+
+        <!-- TAB: Raw query (proof) -->
+        <div class="tab-content" id="tabRaw">
+            <div class="tab-title">Raw query (proof)</div>
+
+            <div class="pane-container">
+                <div class="dc-pane" id="pane1"></div>
+                <div class="dc-pane" id="pane2"></div>
+            </div>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+
+        <!-- TAB 3 -->
+        <div class="tab-content" id="tab3">
+            <div class="tab-title">Datacenter status</div>
+
+            <div class="button-row">
+                <button class="btn-primary" id="tab3Execute">Refresh</button>
+                <label class="chk">
+                    <input type="checkbox" id="tab3Auto" />
+                    Refresh every 3 seconds
+                </label>
+            </div>
+
+            <div class="step-output" id="tab3Output"></div>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+
+        <script src="/static/60_index.js"></script>
+    </body>
+</html>
